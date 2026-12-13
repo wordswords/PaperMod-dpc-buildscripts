@@ -13,7 +13,7 @@ ln -sf ${PD}/test-blog.zsh ../test-blog.zsh
 ln -sf ${PD}/generate-lychee-report.sh ../generate-lychee-report.sh
 ln -sf ${PD}/generate-favicons.sh ../generated-favicons.sh
 
-mkdir -p ${PD}../../.github/workflows/
-ln -sf ${PD}/hugo.yml ${PD}../../.github/workflows/hugo.yml
+mkdir -p ../../.github/workflows/
+ln -sf ${PD}/hugo.yml ../../.github/workflows/hugo.yml
 
 
