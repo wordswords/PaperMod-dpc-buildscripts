@@ -2,9 +2,14 @@
 # Print the current repository's GitHub owner/repo and save it as a static JSON asset.
 set -euo pipefail
 
-if ! remote_url=$(git remote get-url origin); then
-    printf 'Error: run inside a Git repository with an origin remote.\n' >&2
+remote_url=$(git remote get-url origin 2>/dev/null || true)
+if [[ -z $remote_url && -z ${GITHUB_REPOSITORY:-} ]]; then
+    printf 'Error: no origin remote and GITHUB_REPOSITORY is not set.\n' >&2
     exit 1
+fi
+if [[ -z $remote_url ]]; then
+    # Fall back to the owner/repo that GitHub Actions exposes to the build.
+    remote_url="https://github.com/$GITHUB_REPOSITORY"
 fi
 
 pattern='^(https?://github\.com/|git@github\.com:|ssh://git@github\.com/)([A-Za-z0-9-]+)/([A-Za-z0-9_.-]+)/?$'
