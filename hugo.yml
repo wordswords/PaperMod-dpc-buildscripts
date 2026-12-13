@@ -1,0 +1,76 @@
+name: Deploy Hugo Site
+
+permissions:
+  id-token: write
+  contents: read
+  pages: write
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Remote all web content 
+      run: |
+        rm -f *
+        rm -rf ./public
+        rm -rf ./hugo-site
+
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with: 
+        submodules: 'recursive'
+        token: ${{ secrets.PUBLIC_REPO_ACCESS_PAT_TOKEN }}
+
+    - name: Generate git hashes for site, theme, and buildscripts
+      run: |
+        set -euo pipefail
+        hash_entry() {
+          local dir="$1"
+          local commit tag
+          commit="$(git -C "$dir" rev-parse --short=7 HEAD 2>/dev/null || echo 'unknown')"
+          tag="$(git -C "$dir" describe --tags --abbrev=0 2>/dev/null || echo '')"
+          printf '{"commit": "%s", "tag": "%s"}' "$commit" "$tag"
+        }
+        mkdir -p hugo-site/static
+        cat > hugo-site/static/git_hashes.json <<EOF
+        {
+          "theme": $(hash_entry hugo-site/themes/PaperMod-dpc),
+          "site": $(hash_entry .),
+          "buildscripts": $(hash_entry hugo-site/buildscripts)
+        }
+        EOF
+        cat hugo-site/static/git_hashes.json
+
+    - name: Setup Hugo
+      uses: peaceiris/actions-hugo@v2
+      with:
+        hugo-version: 'latest'
+
+    - name: Setup checkout and print diagnostics
+      run: |
+        mv -f ./hugo-site/* ./
+        pwd
+        ls -al
+
+    - name: GC
+      run: hugo --gc --config ./hugo.yaml
+
+    - name: Build
+      run: hugo --config ./hugo.yaml --buildDrafts --ignoreCache --enableGitInfo --minify
+
+    - name: Setup Pages
+      uses: actions/configure-pages@v5
+
+    - name: Upload Artifact
+      uses: actions/upload-pages-artifact@v4
+      with:
+        path: './public'
+
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
+
