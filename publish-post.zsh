@@ -10,8 +10,7 @@ git add ./content/
 git commit -m "Latest hugo update" || echo ''
 git push origin main
 ./github-repo.sh
-./themes/PaperMod-dpc/scripts/fetch-git-hashes.sh
 git add ./static/
-git commit -m "Latest hash update" || echo ''
+git commit -m "Latest static asset update" || echo ''
 sleep 600
 git push origin main
