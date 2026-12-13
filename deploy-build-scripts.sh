@@ -14,6 +14,6 @@ ln -sf ${PD}/generate-lychee-report.sh ../generate-lychee-report.sh
 ln -sf ${PD}/generate-favicons.sh ../generated-favicons.sh
 
 mkdir -p ../../.github/workflows/
-ln -sf ${PD}/hugo.yml ../../.github/workflows/hugo.yml
+cp ${PD}/hugo.yml ../../.github/workflows/hugo.yml
 
 
