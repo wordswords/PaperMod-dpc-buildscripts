@@ -14,9 +14,9 @@ sudo docker run --rm --init \
   --mount "type=bind,source=$(pwd)/link-reports,target=/reports" \
   lycheeverse/lychee:latest \
   --root-dir /site \
-  --remap '^https?://localhost(:[0-9]+)?/ http://localhost:1313/' \
-  --remap '^file:///site/ http://localhost:1313/' \
-  --remap '^https?://YOUR-DOMAIN\.example([/?#]|$) http://localhost:1313$1' \
+  --remap '^https?://localhost(:[0-9]+)?/ http://localhost:4589/' \
+  --remap '^file:///site/ http://localhost:4589/' \
+  --remap '^https?://YOUR-DOMAIN\.example([/?#]|$) http://localhost:4589$1' \
   --include-fragments \
   --format detailed \
   --output /reports/lychee-errors.txt \
