@@ -1,0 +1,7 @@
+/hugo-site/public/**
+/hugo-site/static/git_hashes.json
+/hugo-site/static/github-repo.json
+/hugo-site/default-post-template.md
+/hugo-site/*.sh
+/hugo-site/*.zsh
+/hugo-site/.hugo_build.lock
