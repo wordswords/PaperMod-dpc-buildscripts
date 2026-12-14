@@ -13,10 +13,11 @@ ln -sf ${PD}/publish-post.zsh ../publish-post.zsh
 ln -sf ${PD}/test-blog.zsh ../test-blog.zsh
 ln -sf ${PD}/generate-lychee-report.sh ../generate-lychee-report.sh
 ln -sf ${PD}/generate-favicons.sh ../generated-favicons.sh
-ln -sf ${PD}/gitig ../../.gitignore
 
 mkdir -p ../../.github/workflows/
 rm -f ../../.github/workflows/hugo.yml
+rm -f ../../.gitignore
+cp -f ${PD}/gitig ../../.gitignore
 cp -f ${PD}/hugo.yml ../../.github/workflows/hugo.yml
 
 
