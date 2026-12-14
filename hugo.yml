@@ -26,8 +26,9 @@ jobs:
         token: ${{ secrets.PUBLIC_REPO_ACCESS_PAT_TOKEN }}
 
     - name: Generate git hashes and GitHub repository metadata
-      # Writes hugo-site/static/git_hashes.json (site/theme/buildscripts commits)
-      # and hugo-site/static/github-repo.json (repo that owns the site commit).
+      # Writes hugo-site/static/git_hashes.json (site/theme/buildscripts commits,
+      # tags and branches) and hugo-site/static/github-repo.json (repo that owns
+      # the site commit).
       run: ./hugo-site/buildscripts/generate-git-hashes.sh
 
     - name: Setup Hugo
