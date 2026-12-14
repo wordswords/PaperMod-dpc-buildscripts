@@ -25,6 +25,15 @@ jobs:
         submodules: 'recursive'
         token: ${{ secrets.PUBLIC_REPO_ACCESS_PAT_TOKEN }}
 
+    - name: Fetch submodule branches
+      # actions/checkout checks submodules out at a detached commit and only
+      # fetches their default branch. Without the remaining branches (such as
+      # the theme's "goodreads" branch), generate-git-hashes.sh cannot work out
+      # which branch the theme commit belongs to and the footer omits it.
+      run: |
+        git submodule foreach --recursive \
+          'git fetch --no-tags origin "+refs/heads/*:refs/remotes/origin/*"'
+
     - name: Generate git hashes and GitHub repository metadata
       # Writes hugo-site/static/git_hashes.json (site/theme/buildscripts commits,
       # tags and branches) and hugo-site/static/github-repo.json (repo that owns
